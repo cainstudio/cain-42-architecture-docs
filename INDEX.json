@@ -1,0 +1,37 @@
+[
+ {
+  "file": "docs/docs/architecture/CAIN-7-MOATS.md",
+  "sha256": "a9cd1db9a7d4cd5e2aa4c7256310bd6b3efa605b3504826050b9ee17305224bb",
+  "bytes": 25812
+ },
+ {
+  "file": "docs/docs/architecture/cain-7-moats.json",
+  "sha256": "0f29237bc0efd640b063194da8bba5e746d1b878655e01f762a0615948e60ce0",
+  "bytes": 14556
+ },
+ {
+  "file": "docs/docs/architecture/CAIN-TRUST-KERNEL.md",
+  "sha256": "a04074757bbb6fbec1b3f8acb950af5ad921d323a7f7bb5ea4e9e745a02c4d16",
+  "bytes": 16988
+ },
+ {
+  "file": "docs/docs/BYZANTINE-FAULT-MODEL.md",
+  "sha256": "83b07a7037ce571dc9cc5b08668639e39aa168beed1167fcc818f8df54efd755",
+  "bytes": 11125
+ },
+ {
+  "file": "docs/docs/CAIN-TP_SPEC.md",
+  "sha256": "80a56ab4e423957bee7f475ed809ae4de937087c164cd544c6d2192e2e247b80",
+  "bytes": 1550
+ },
+ {
+  "file": "docs/docs/CAIN-7-MOAT-EVALUATION.md",
+  "sha256": "5a113d5ca63c44194386e25fcb9751bdaa5056f3daac05dda678c5392976bbb4",
+  "bytes": 6532
+ },
+ {
+  "file": "docs/docs/7-MOATS-VERIFICATION.md",
+  "sha256": "5307dee1b66d10e1de101ce2e8dc7fcd15add06bf30c71c118ee426fd8321ab8",
+  "bytes": 6306
+ }
+]

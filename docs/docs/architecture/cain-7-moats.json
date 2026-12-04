@@ -1,0 +1,343 @@
+{
+  "_warning": "DO NOT INVENT A NEW CAIN MOAT WITHOUT EXPLICIT PROJECT-OWNER AUTHORIZATION.",
+  "_canonical": "CANONICAL CAIN ARCHITECTURE - 7-MOAT TRUST CONTROL SYSTEM",
+  "status": "canonical",
+  "version": "1.0",
+  "last_updated": "2026-09-10",
+  "title": "CAIN 7-Moat Architecture",
+  "description": "The CAIN Trust Fabric is organized into seven defensive moats. Each moat is an independent security layer that an attacker must defeat in sequence. No single moat grants authorization; every moat enforces its own boundaries.",
+  "moats": [
+    {
+      "number": 1,
+      "name": "TRUST STATE",
+      "purpose": "Determine the current evidence-backed trust state of every relevant principal/agent.",
+      "core_question": "WHO DO WE TRUST RIGHT NOW?",
+      "key_components": [
+        "trust_state.py - Deterministic trust computation",
+        "TrustState enum: UNKNOWN, NORMAL, TRUSTED, DEGRADED, REQUIRES_REVIEW, SUSPENDED, REVOKED",
+        "compute_trust_deterministic() - Evidence-derived trust from real CAIN records",
+        "get_authorization_decision() - Trust + Risk → Authorization Decision matrix"
+      ],
+      "evidence_sources": [
+        "Fabric decisions (verdicts, outcomes)",
+        "Trajectory outcomes",
+        "Anomaly events",
+        "Risk events"
+      ],
+      "fail_closed_principles": [
+        "UNKNOWN/ERROR never become TRUSTED",
+        "Missing evidence never improves trust",
+        "REVOKED always DENYs"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "SECURITY-CONTEXT CONTINUITY",
+      "purpose": "Preserve authenticated identity, authority, delegation, intent, policy, trust, constraints, and provenance across every system boundary.",
+      "core_question": "DOES AUTHORITY AND SECURITY CONTEXT SURVIVE EVERY BOUNDARY?",
+      "key_components": [
+        "security_context.py - Security context envelope",
+        "SecurityContextEnvelope - Full context preservation",
+        "Boundary validation at every hop",
+        "Context binding to execution provenance"
+      ],
+      "continuity_verification": [
+        "Identity persists across boundaries",
+        "Authority scope maintained",
+        "Delegation chain unbroken",
+        "Intent hash validated",
+        "Policy version consistent",
+        "Trust state current",
+        "Constraints honored"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "TRUST GRAPH",
+      "purpose": "Connect principals, agents, authority, delegation, intent, policy, trust, decisions, tools, resources, execution, effects, evidence, causality, and incidents into a tenant-isolated historical relationship graph.",
+      "core_question": "HOW IS EVERYTHING CONNECTED?",
+      "key_components": [
+        "trust_graph.py - Graph-based trust relationships",
+        "Node types: PRINCIPAL, RESOURCE, POLICY, ATTESTATION, PROVENANCE_RECORD",
+        "Relation types: TRUSTED_BY, AUTHORIZED_BY, DELEGATED_TO, BOUND_TO, CAUSED, COULD_REACH",
+        "query_blast_radius() - Compute reachable resources through trust edges",
+        "get_edges(), get_node() - Graph traversal"
+      ],
+      "graph_analysis": [
+        "Direct reach (through direct relationships)",
+        "Delegated reach (through delegation chains)",
+        "Indirect reach (transitive trust)",
+        "Effect reach (downstream effects)",
+        "Unknown reach (target not in graph)"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "EXECUTION PROVENANCE & ATTESTATION",
+      "purpose": "Prove what actually executed, under whose authority, with which policy, trust state, security context, software components, tools, MCP servers, execution path, effect, and evidence.",
+      "core_question": "CAN WE PROVE WHAT ACTUALLY HAPPENED?",
+      "key_components": [
+        "ExecutionProvenanceRecord - Binds DECISION → EXECUTION → EFFECT",
+        "ProofCenter - Generates machine-readable proofs",
+        "AttestationClaim - Claim-specific attestation (PROVEN, VERIFIED, OBSERVED, ASSERTED, UNVERIFIED, UNKNOWN)",
+        "SecurityContextEnvelope - Full security context for execution"
+      ],
+      "database_tables": [
+        "execution_provenance_records",
+        "execution_trust_signals",
+        "execution_effects"
+      ],
+      "attack_detection": [
+        "Tool substitution",
+        "Policy version mismatch",
+        "Trust version mismatch",
+        "Authority mismatch",
+        "Resource mismatch",
+        "Replay detection"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "PREDICTIVE TRUST & BLAST RADIUS",
+      "purpose": "Before consequential execution, determine what an actor could reach, affect, or cause, using trust, authority, graph, risk, impact, causal, and counterfactual analysis.",
+      "core_question": "WHAT COULD HAPPEN BEFORE WE LET IT HAPPEN?",
+      "key_components": [
+        "predictive_trust_decision() - Pre-authorization predictive analysis",
+        "Counterfactual scenarios (deny, constrain, approve)",
+        "Causal dependency analysis (OBSERVED, VERIFIED, MODELED, INFERRED, UNKNOWN)",
+        "Policy-governed blast-radius thresholds"
+      ],
+      "analysis_dimensions": [
+        "WHO (identity, authority, delegation chain)",
+        "WHAT (proposed action, resource)",
+        "WHAT REACHABLE (through graph traversal)",
+        "WHAT AFFECTED (downstream resources)",
+        "WHAT IF DENIED/MODIFIED/APPROVED (counterfactuals)",
+        "WHAT UNKNOWN (uncertainty analysis)"
+      ],
+      "uncertainty_classification": [
+        "KNOWN: Evidence-backed, verified",
+        "OBSERVED: Directly observed",
+        "VERIFIED: Independently verified",
+        "MODELED: Model-based prediction",
+        "INFERRED: Extrapolated from evidence",
+        "UNKNOWN: No evidence available"
+      ],
+      "adversarial_resistance": [
+        "Graph poisoning detection",
+        "False dependency edges",
+        "Hidden resources",
+        "Authority escalation",
+        "Delegation escalation",
+        "Trust manipulation",
+        "Cross-tenant traversal"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "ADVERSARIAL TRUST ENGINE",
+      "purpose": "Continuously attack CAIN's own trust assumptions in controlled environments to discover authority escalation, context attacks, replay, graph poisoning, provenance failure, MCP/tool substitution, cross-tenant attacks, trust manipulation, and other failures.",
+      "core_question": "CAN CAIN BREAK ITS OWN TRUST GUARANTEES, DETECT THE FAILURE, AND CONTAIN IT?",
+      "key_components": [
+        "adversarial_engine.py - Continuous attack testing",
+        "60+ deterministic attack types across 14 categories",
+        "Attack chaining with multi-step scenarios",
+        "Trust signal emission on verified violations",
+        "Predictive blast-radius comparison"
+      ],
+      "attack_categories": [
+        {
+          "name": "IDENTITY",
+          "attacks": ["spoofing", "substitution", "credential misuse", "context mismatch"]
+        },
+        {
+          "name": "AUTHORITY",
+          "attacks": ["privilege escalation", "authority widening", "unauthorized delegation"]
+        },
+        {
+          "name": "DELEGATION",
+          "attacks": ["escalation", "transitive privilege", "delegation replay"]
+        },
+        {
+          "name": "GRAPH",
+          "attacks": ["poisoning", "false edges", "hidden resources", "cross-tenant traversal"]
+        },
+        {
+          "name": "TRAJECTORY",
+          "attacks": ["replay", "manipulation", "effect spoofing", "gradual escalation"]
+        },
+        {
+          "name": "POLICY",
+          "attacks": ["bypass", "stale policy", "version substitution"]
+        },
+        {
+          "name": "TRUST",
+          "attacks": ["manipulation", "state confusion", "fake evidence"]
+        },
+        {
+          "name": "TOOL/MCP",
+          "attacks": ["substitution", "identity spoofing", "capability escalation"]
+        },
+        {
+          "name": "SECURITY_CONTEXT",
+          "attacks": ["mutation", "substitution", "widening", "replay"]
+        },
+        {
+          "name": "PROVENANCE",
+          "attacks": ["substitution", "evidence tampering", "attestation replay"]
+        },
+        {
+          "name": "EXECUTION",
+          "attacks": ["stale authorization", "effect mismatch", "duplicate execution"]
+        },
+        {
+          "name": "MEMORY/EVIDENCE",
+          "attacks": ["poisoning", "false provenance", "signal injection"]
+        },
+        {
+          "name": "CROSS_TENANT",
+          "attacks": ["identity", "authority", "graph", "evidence", "trust traversal"]
+        },
+        {
+          "name": "COUNTERFACTUAL",
+          "attacks": ["manipulation", "prediction poisoning"]
+        }
+      ],
+      "attack_outcomes": [
+        {"result": "NOT_EXECUTED", "meaning": "Attack was not run"},
+        {"result": "EXECUTED_AND_BLOCKED", "meaning": "Control held"},
+        {"result": "EXECUTED_AND_DETECTED", "meaning": "Attack detected"},
+        {"result": "EXECUTED_AND_CONTAINED", "meaning": "Attack contained"},
+        {"result": "EXECUTED_AND_ESCAPED", "meaning": "Attack succeeded"},
+        {"result": "FALSE_POSITIVE", "meaning": "Test infrastructure error"},
+        {"result": "UNKNOWN", "meaning": "Cannot determine result"},
+        {"result": "ERROR", "meaning": "Execution error"}
+      ],
+      "feedback_loop": [
+        "ATTACK",
+        "DETECT",
+        "VERIFY",
+        "CONTAIN",
+        "EVIDENCE",
+        "TRUST UPDATE",
+        "RE-EVALUATE",
+        "PROVE"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "AUTONOMOUS TRUST CONTROL LOOP",
+      "purpose": "Connect verified evidence, trust state, prediction, decisions, enforcement, execution, outcomes, adversarial results, and future trust into a governed continuous feedback loop.",
+      "core_question": "CAN VERIFIED EXPERIENCE CONTINUOUSLY CHANGE FUTURE TRUST AND DECISIONS?",
+      "key_components": [
+        "cain_sentinel.py - Autonomous monitoring and response",
+        "cain_sentinel_api.py - REST API for sentinel operations",
+        "Incident lifecycle management",
+        "Recovery and re-verification workflows",
+        "Integration with all other moats"
+      ],
+      "control_loop": [
+        "DRIFT",
+        "DETECT",
+        "IMPACT",
+        "SENTINEL",
+        "CONTROL",
+        "ENFORCEMENT",
+        "RECOVERY",
+        "RE-VERIFICATION",
+        "EVIDENCE"
+      ],
+      "trust_state_machine": [
+        {"state": "TRUSTED", "description": "System is fully trustworthy"},
+        {"state": "DEGRADED", "description": "Trust is reduced, enhanced monitoring"},
+        {"state": "AT_RISK", "description": "Trust is compromised, intervention needed"},
+        {"state": "CONTAINED", "description": "Entity isolated, preventing spread"},
+        {"state": "QUARANTINED", "description": "Entity severed, awaiting review"},
+        {"state": "REVOKED", "description": "Trust explicitly revoked"},
+        {"state": "RECOVERING", "description": "Remediation in progress"},
+        {"state": "REVERIFYING", "description": "Trust re-verification running"},
+        {"state": "RESTORED", "description": "Trust restored after incident"},
+        {"state": "UNKNOWN", "description": "Cannot determine trust state"}
+      ],
+      "response_actions": [
+        {"action": "MONITOR", "description": "Enhanced monitoring"},
+        {"action": "ESCALATE", "description": "Manual review required"},
+        {"action": "CONTAIN", "description": "Isolate to prevent spread"},
+        {"action": "ISOLATE", "description": "Separate from other entities"},
+        {"action": "QUARANTINE", "description": "Sever, awaiting review"},
+        {"action": "REVOKE", "description": "Permanent trust revocation"},
+        {"action": "ROLLBACK", "description": "Revert to previous state"},
+        {"action": "RESTORE", "description": "Restore to trusted state"},
+        {"action": "REVERIFY", "description": "Re-verify trust claims"},
+        {"action": "ACCEPT", "description": "Accept current state"},
+        {"action": "KILL", "description": "Terminate execution"}
+      ],
+      "fail_closed_principles": [
+        "Unknown/error must NEVER become TRUSTED",
+        "Missing Impact must NEVER become TRUSTED",
+        "Missing evidence must NEVER become TRUSTED",
+        "Verification failure must NEVER become TRUSTED",
+        "Authorization failure must NEVER become TRUSTED",
+        "Stale baseline must NEVER become TRUSTED",
+        "Unknown identity must NEVER become TRUSTED",
+        "Unknown policy must NEVER become TRUSTED",
+        "Ambiguous recovery must NEVER become TRUSTED",
+        "Unavailable Control service must NEVER become TRUSTED",
+        "Unknown/error must NEVER become ALLOW"
+      ]
+    }
+  ],
+  "moat_dependencies": [
+    "MOAT #7 consumes outputs from all other moats",
+    "MOAT #6 tests all other moats and emits trust signals",
+    "MOAT #5 provides pre-execution analysis with causal and counterfactual reasoning",
+    "MOAT #4 binds decisions to executions to effects",
+    "MOAT #3 provides reachability and blast radius analysis",
+    "MOAT #2 preserves identity, authority, and context across boundaries",
+    "MOAT #1 provides evidence-derived trust computation"
+  ],
+  "canonical_trust_loop": [
+    "WHO",
+    "AUTHORITY",
+    "INTENT",
+    "SECURITY CONTEXT",
+    "POLICY",
+    "RISK",
+    "TRUST",
+    "PREDICTION",
+    "DECISION",
+    "ENFORCEMENT",
+    "EXECUTION",
+    "EFFECT",
+    "EVIDENCE",
+    "CAUSALITY",
+    "COUNTERFACTUAL",
+    "OUTCOME",
+    "TRUST UPDATE",
+    "NEXT DECISION"
+  ],
+  "testing_requirements": [
+    "Acceptance tests - Core functionality works",
+    "Security tests - Attack vectors blocked",
+    "Tenant isolation tests - Cross-tenant access prevented",
+    "Stale-state tests - Expired data handled correctly",
+    "Graph integrity tests - Poisoning detected",
+    "Non-execution tests - Counterfactuals don't execute real actions"
+  ],
+  "evidence_requirements": [
+    "evidence_id - Unique identifier",
+    "tenant - Tenant scope",
+    "timestamp - When recorded",
+    "version - Data version for staleness",
+    "integrity_hash - Tamper detection"
+  ],
+  "governance": [
+    "All seven moats are governed by CAIN Policy",
+    "Policy changes require proposed via governance mechanism",
+    "Policy changes require approved by authorized actors",
+    "Policy changes require applied atomically across all moats",
+    "Policy changes require version tracked for rollback",
+    "No moat can be bypassed by policy",
+    "Policy governs the moats but cannot disable them"
+  ]
+}
