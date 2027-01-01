@@ -36,3 +36,12 @@ Copied unedited from the repository; [INDEX.json](INDEX.json) carries a SHA-256 
 This repository is documentation, **not** sealed evidence. Where a document disagrees with a sealed bundle, the bundle wins. Historic documents are kept with their dates; later corrections are separate files.
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL**
+
+
+## January 1, 2027 — ClawX and governed research contracts
+
+The contract assigns decisions to CAIN-42, execution mediation to MCPGate, evaluator evidence to PROOFLOOP, provenance to ClawX and research lineage to RSI-X. This is not a deployed multi-host control plane.
+
+[ClawX prototype and local reproduction](https://github.com/cainstudio/clawx/blob/d43b431f9ac23c983d1ec95d021b305856deabf5/README.md) · [Engineering and acceptance report](https://github.com/cainstudio/clawx/blob/d43b431f9ac23c983d1ec95d021b305856deabf5/docs/directive-007.md) · [Evidence and status registries](https://github.com/cainstudio/clawx/blob/d43b431f9ac23c983d1ec95d021b305856deabf5/institutional/CURRENT_STATUS.json) · [GRSI draft](https://github.com/cainstudio/clawx/blob/d43b431f9ac23c983d1ec95d021b305856deabf5/standards/GRSI-1.0.json).
+
+AGI and sustained second-order RSI are not established. RSI is experimental; Class E remains open. Governed execution remains at Level 3, not Level 4.
